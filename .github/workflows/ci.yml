@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: tw-stocks-app
+          environment-file: environment.yml
+          auto-activate-base: false
+      - name: Run tests
+        shell: bash -l {0}
+        run: pytest
+
+  package-smoke:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: conda-incubator/setup-miniconda@v3
+        with:
+          activate-environment: tw-stocks-app
+          environment-file: environment.yml
+          auto-activate-base: false
+      - name: Install PyInstaller
+        shell: bash -l {0}
+        run: pip install pyinstaller
+      - name: Windows build
+        if: runner.os == 'Windows'
+        shell: powershell
+        run: ./scripts/build_windows.ps1
+      - name: Ubuntu build
+        if: runner.os == 'Linux'
+        shell: bash -l {0}
+        run: chmod +x scripts/build_linux.sh && ./scripts/build_linux.sh

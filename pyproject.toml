@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tw-stocks-desktop-app"
+version = "0.1.0"
+description = "A PySide6 desktop application for Taiwan stock analysis, backtesting, and forecasting."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "Codex" }
+]
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "plotly>=6.0",
+  "requests>=2.32",
+  "scikit-learn>=1.6",
+  "yfinance>=0.2.61",
+]
+
+[project.optional-dependencies]
+app = [
+  "PySide6>=6.8",
+  "PySide6-WebEngine>=6.8",
+]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+]
+ml = [
+  "torch>=2.7",
+]
+indicators = [
+  "ta>=0.11",
+  "pandas-ta>=0.3.14b",
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-ra -p no:cacheprovider"

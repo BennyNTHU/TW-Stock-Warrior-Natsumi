@@ -1,0 +1,17 @@
+name: tw-stocks-app
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - numpy>=2.0
+  - pandas>=2.2
+  - plotly>=6.0
+  - requests>=2.32
+  - scikit-learn>=1.6
+  - yfinance>=0.2.61
+  - pyside6>=6.8
+  - pytest>=8.3
+  - pip:
+      - PySide6-WebEngine>=6.8
+      - torch>=2.7

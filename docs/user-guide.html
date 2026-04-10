@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>台股戰士 使用說明書</title>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --card: #fffaf2;
+      --text: #1f2933;
+      --muted: #52606d;
+      --accent: #b33a3a;
+      --accent-dark: #7f1d1d;
+      --border: #e6d7bd;
+      --shadow: 0 24px 60px rgba(80, 48, 26, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Noto Sans TC", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(179, 58, 58, 0.16), transparent 30%),
+        linear-gradient(180deg, #fff8ec 0%, var(--bg) 100%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    .wrap {
+      width: min(960px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 36px 0 72px;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 28px;
+    }
+
+    .hero img {
+      display: block;
+      width: 100%;
+      max-height: 520px;
+      object-fit: cover;
+      background: #f2ead9;
+    }
+
+    .hero-body {
+      padding: 28px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      color: var(--accent-dark);
+      line-height: 1.1;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    .card {
+      background: rgba(255, 250, 242, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px;
+      box-shadow: 0 14px 30px rgba(80, 48, 26, 0.08);
+    }
+
+    h2 {
+      margin-top: 0;
+      margin-bottom: 12px;
+      color: var(--accent);
+      font-size: 1.5rem;
+    }
+
+    h3 {
+      margin-bottom: 8px;
+      color: var(--accent-dark);
+    }
+
+    ul, ol {
+      margin: 0;
+      padding-left: 22px;
+    }
+
+    li + li {
+      margin-top: 8px;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .step {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+    }
+
+    .step strong {
+      display: inline-block;
+      margin-bottom: 6px;
+      color: var(--accent-dark);
+    }
+
+    .note {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--accent);
+      background: rgba(179, 58, 58, 0.08);
+      border-radius: 12px;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.95em;
+      background: rgba(127, 29, 29, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    @media (max-width: 640px) {
+      .wrap {
+        width: min(100% - 20px, 960px);
+        padding-top: 20px;
+      }
+
+      .hero-body,
+      .card {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <img src="../assets/icons/appimage.png" alt="台股戰士 App Image">
+      <div class="hero-body">
+        <h1>台股戰士 使用說明書</h1>
+        <p class="subtitle">這份說明書是給一般使用者看的快速指南，幫助你安裝、啟動並開始使用台股戰士。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>這個 App 可以做什麼</h2>
+      <ul>
+        <li>查詢台灣股票、ETF 與大盤指數的基本資訊。</li>
+        <li>查看近三個月 K 線圖與多種技術指標。</li>
+        <li>設定買進與賣出條件，進行策略回測。</li>
+        <li>預測未來一段期間的收盤價，並查看統計解讀。</li>
+        <li>在有資料來源的情況下，查看企業基本面資訊。</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>如何安裝</h2>
+      <div class="steps">
+        <div class="step">
+          <strong>Step 1</strong>
+          <div>雙擊安裝檔 <code>tw-stocks-warrior-setup.exe</code>。</div>
+        </div>
+        <div class="step">
+          <strong>Step 2</strong>
+          <div>依照畫面提示完成安裝。</div>
+        </div>
+        <div class="step">
+          <strong>Step 3</strong>
+          <div>安裝完成後，可從桌面捷徑 <code>台股戰士</code> 或開始功能表開啟程式。</div>
+        </div>
+      </div>
+      <div class="note">第一次啟動如果稍微慢一些是正常的，請耐心等候幾秒鐘。</div>
+    </section>
+
+    <section class="card">
+      <h2>主畫面怎麼用</h2>
+      <h3>1. 輸入股票代號</h3>
+      <p>在畫面上方輸入台股代號，例如 <code>2330</code>、ETF 代號例如 <code>00715L</code>，或指數代號例如 <code>^TWII</code>，再按下查詢或載入按鈕。</p>
+
+      <h3>2. 查看 Overview</h3>
+      <p>Overview 頁面會顯示股票基本資訊、最新概況，以及近三個月的互動式 K 線圖。你可以拖曳、縮放、切換時間範圍來觀察走勢。</p>
+
+      <h3>3. 查看 Technical Analysis</h3>
+      <p>Technical Analysis 頁面可切換不同技術指標，例如 SMA、EMA、MACD、RSI、KDJ、Bollinger Bands、ADX、ATR、OBV 等。</p>
+    </section>
+
+    <section class="card">
+      <h2>回測功能怎麼用</h2>
+      <ol>
+        <li>切換到 Backtest 頁面。</li>
+        <li>設定回測期間與資金條件。</li>
+        <li>建立買入與賣出規則，例如 MACD、RSI、KD 等指標條件。</li>
+        <li>使用 AND / OR 組合條件，模擬你的交易策略。</li>
+        <li>執行回測後，查看 ROI、淨收入、交易次數、勝率、最大回撤等結果。</li>
+      </ol>
+      <div class="note">回測結果是歷史模擬，不代表未來一定會有相同表現。</div>
+    </section>
+
+    <section class="card">
+      <h2>預測功能怎麼用</h2>
+      <ol>
+        <li>切換到 Forecast 頁面。</li>
+        <li>選擇要預測的期間，例如 5、10、20、30 個交易日。</li>
+        <li>選擇模型後執行預測。</li>
+        <li>查看預測的收盤價、信賴區間與統計說明。</li>
+      </ol>
+      <div class="note">預測功能提供的是輔助判讀資訊，建議搭配技術分析與風險控管一起使用。</div>
+    </section>
+
+    <section class="card">
+      <h2>常見問題</h2>
+      <h3>如果資料沒有出來怎麼辦？</h3>
+      <p>請先確認網路連線是否正常。部分功能需要連線取得最新市場資料。</p>
+
+      <h3>如果程式打不開或畫面異常怎麼辦？</h3>
+      <p>可重新開啟程式再試一次。若需要進一步檢查，程式會將執行紀錄寫入 log 檔，供後續分析使用。</p>
+
+      <h3>如何移除程式？</h3>
+      <p>你可以從 Windows 的應用程式清單或控制台中解除安裝 <code>台股戰士</code>。</p>
+    </section>
+  </div>
+</body>
+</html>
